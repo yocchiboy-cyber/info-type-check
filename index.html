@@ -285,6 +285,9 @@ AIの限界やリスクを理解し、内容の妥当性を自分で判断して
 
 以下の内容が、研究代表者（遠藤良仁）へメールで送信されます。氏名など、個人が特定される情報は含まれません。
 
+&lt;button id=&quot;sendBtn&quot; type=&quot;button&quot;&gt;この内容で送信する&lt;/button&gt;
+&lt;div id=&quot;sendStatus&quot;&gt;&lt;/div&gt;
+
 &lt;div id=&quot;payloadData&quot;&gt;タイプ：(print: $typename)
 因子1（主体的情報探索・活用行動）：(print: $f1) / 4
 因子2（生成AI活用・AIリテラシー）：(print: $f2) / 4
@@ -293,8 +296,6 @@ Q1=(print: $a1) Q2=(print: $a2) Q3=(print: $a3) Q4=(print: $a4) Q5=(print: $a5) 
 環境：地域=(if: $env_area is 1)[都市部](else-if: $env_area is 2)[地方](else:)[どちらともいえない・中間]／施設規模=(if: $env_size is 1)[大規模](else-if: $env_size is 2)[中規模](else:)[小規模]／身近な専門家=(if: $env_expert is 1)[いる](else-if: $env_expert is 2)[いない](else:)[わからない]
 納得感：(print: $nattoku) / 5&lt;/div&gt;
 
-&lt;button id=&quot;sendBtn&quot; type=&quot;button&quot;&gt;この内容で送信する&lt;/button&gt;
-&lt;div id=&quot;sendStatus&quot;&gt;&lt;/div&gt;
 
 [[結果にもどる-&gt;結果]]</tw-passagedata>
 </tw-storydata>
