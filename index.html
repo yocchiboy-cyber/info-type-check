@@ -112,15 +112,19 @@ document.addEventListener('click', function (e) {
   var btn = e.target;
   btn.disabled = true;
   st.textContent = '送信中…';
-  fetch('https://formsubmit.co/ajax/y-endo@iwate-pu.ac.jp', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify({ _subject: '情報活用タイプチェック：回答・結果・納得感', message: el.innerText })
-  }).then(function (r) {
-    if (r.ok) { st.textContent = '送信しました。ご協力ありがとうございました。'; }
+  var payload = { _subject: '情報活用タイプチェック：回答・結果・納得感', message: el.innerText };
+  var targets = ['y-endo@iwate-pu.ac.jp', 'yoshihito.endo.2002@gmail.com'];
+  var jobs = targets.map(function (addr) {
+    return fetch('https://formsubmit.co/ajax/' + addr, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+  });
+  Promise.allSettled(jobs).then(function (results) {
+    var ok = results.some(function (r) { return r.status === 'fulfilled' && r.value && r.value.ok; });
+    if (ok) { st.textContent = '送信しました。ご協力ありがとうございました。'; }
     else { st.textContent = '送信できませんでした。この画面を講師に見せてください。'; btn.disabled = false; }
-  }).catch(function () {
-    st.textContent = '送信できませんでした。この画面を講師に見せてください。'; btn.disabled = false;
   });
 });
 </script><tw-passagedata pid="1" name="Start" tags="" position="100,100" size="100,100">(set: $f1sum to 0)(set: $f2sum to 0)(set: $env_area to 0)(set: $env_size to 0)(set: $env_expert to 0)(set: $a1 to 0)(set: $a2 to 0)(set: $a3 to 0)(set: $a4 to 0)(set: $a5 to 0)(set: $a6 to 0)(set: $a7 to 0)(set: $a8 to 0)(set: $a9 to 0)(set: $a10 to 0)(set: $a11 to 0)(set: $a12 to 0)(set: $a13 to 0)(set: $nattoku to 0)(set: $typename to &quot;&quot;)
